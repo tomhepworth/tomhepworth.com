@@ -2,7 +2,7 @@
   "title": "The Scale of Edge AI",
   "intro": "Sometimes the space of edge AI is hard to understand, and relative scales of processor performance and application complexity are confusing. This chart attempts to place chips and models in to broadly defined classes. It is not intended as an objective performance ranking. Models are positioned by parameter count. Hardware is grouped by indicative model scale, rather than ranked by inference performance. Actual compatibility depends on memory, numerical precision, architecture and software support.",
   "reviewed": "2026-12-08",
-  "chips": [
+ "chips": [
     {
       "name": "ESP32-S3",
       "detail": "Espressif · 2020",
@@ -42,9 +42,9 @@
     {
       "name": "MAX78000",
       "detail": "Maxim Integrated · 2020",
-      "description": "Microcontroller with a dedicated convolutional neural network accelerator and 442 KB of weight memory.",
+      "description": "Arm Cortex-M4 MCU with dedicated CNN acceleration and 442 KB weight memory: about 442K 8-bit weights or up to 3.5M 1-bit weights. Model topology and activation memory impose additional limits.",
       "source": "https://www.analog.com/en/products/MAX78000.html",
-      "representative_parameters": 2000000
+      "representative_parameters": 209300
     },
     {
       "name": "STM32N6x7",
@@ -114,8 +114,8 @@
     {
       "name": "Google Coral NPU (Astra SL2619)",
       "detail": "Synaptics / Google Research · 2026",
-      "description": "Synaptics Astra SoC with Google Research Coral NPU architecture and 1 TOPS Torq engine. Google announced future 64-bit Coral and CHERI support in October 2026; CHERI is not established for this silicon.",
-      "source": "https://developers.googleblog.com/unifying-edge-ai-how-coral-npus-open-standard-brings-portable-energy-viable-intelligence-from-model-to-silicon/",
+      "description": "Synaptics Astra SL2619 SoC with the RISC-V-based Google Coral NPU architecture and 1 TOPS Torq inference engine. Current silicon is not established to support CHERI.",
+      "source": "https://developers.google.com/coral/products/SL2610-dev-board",
       "representative_parameters": 100000000
     },
     {
@@ -129,20 +129,20 @@
     {
       "name": "Jetson Orin Nano 4GB",
       "detail": "NVIDIA · 2023",
-      "description": "Embedded GPU module with 4 GB shared memory; suitable for vision and selected compact quantised language models.",
+      "description": "Arm CPU and NVIDIA Ampere GPU with 4 GB shared memory; suitable for vision and selected compact quantised language models.",
       "source": "https://developer.nvidia.com/embedded/jetson-modules/",
       "representative_parameters": 1000000000
     },
     {
       "name": "Jetson Orin Nano Super 8GB",
       "detail": "NVIDIA · 2024",
-      "description": "8 GB shared-memory developer kit rated at up to 67 sparse INT8 TOPS. Super is a performance update to existing Orin Nano hardware.",
+      "description": "Arm CPU and NVIDIA Ampere GPU, 8 GB shared memory, up to 67 sparse INT8 TOPS. Super is a performance update to existing Orin Nano hardware.",
       "source": "https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/",
       "benchmark": "Llama 3.2 3B: 43.07 tokens/s; Llama 3.1 8B: 19.14 tokens/s (INT4, MLC, vendor benchmark; 8B instruction variant not specified).",
       "representative_parameters": 4000000000
     },
     {
-      "name": "Raspberry Pi 5 (8GB)",
+      "name": "BCM2712 (Raspberry Pi 5, 8GB)",
       "detail": "Broadcom / Raspberry Pi · 2023",
       "description": "BCM2712-based board with quad-core Cortex-A76 CPU and 8 GB RAM; quantised text models may run on the CPU. No integrated NPU; throughput is workload dependent.",
       "source": "https://www.raspberrypi.com/products/raspberry-pi-5/",
@@ -152,7 +152,7 @@
       "name": "ESP32-P4",
       "detail": "Espressif · 2023",
       "representative_parameters": 250000,
-      "description": "Dual-core RISC-V MCU with vector instructions and external PSRAM support for local vision and audio. No CHERI support established.",
+      "description": "Dual-core RISC-V MCU with Espressif custom AI/DSP instruction extensions and external PSRAM support for vision and audio. No established CHERI support.",
       "source": "https://www.espressif.com/en/products/socs/esp32-p4"
     },
     {
@@ -180,7 +180,7 @@
       "name": "Atomiq110",
       "detail": "Ambiq · 2026",
       "representative_parameters": 2500000,
-      "description": "Announced ultra-low-power SoC with Ethos-U85 NPU and 12 nm SPOT technology. Vendor describes tens of GOPS even at 100 MHz in ultra-low-power mode. Production targeted for 2027; chart placement provisional.",
+      "description": "Announced, pre-production ultra-low-power SoC with Arm Ethos-U85 NPU and 12 nm SPOT technology. Vendor describes tens of GOPS at 100 MHz in ultra-low-power mode. Production targeted for 2027; placement provisional.",
       "source": "https://ir.ambiq.com/news/news-details/2026/Ambiq-Reveals-12nm-SPOT-Platform-Enabling-Operation-Down-to-300mV-for-Atomiq/default.aspx"
     },
     {
@@ -220,11 +220,46 @@
       "source": "https://www.qualcomm.com/internet-of-things/products/q6-series/qcs6490"
     },
     {
-      "name": "Dragonwing IQ8 (VENTUNO Q)",
+      "name": "Dragonwing QCS8275 (VENTUNO Q)",
       "detail": "Qualcomm / Arduino · 2026",
       "representative_parameters": 4000000000,
-      "description": "Compact robotics platform with IQ8-series processor rated at up to 40 dense TOPS, plus a separate STM32H5 real-time controller.",
-      "source": "https://www.qualcomm.com/news/releases/2026/03/arduino-announces-arduino-ventuno-q----powered-by-qualcomm-drago"
+      "description": "Qualcomm Kryo CPU, Adreno GPU and Hexagon Tensor NPU rated at up to 40 dense TOPS. Arduino VENTUNO Q board has 16 GB LPDDR5 RAM and a separate STM32H5F5 MCU; this memory configuration exceeds Orin Nano 8GB.",
+      "source": "https://docs.arduino.cc/hardware/ventuno-q"
+    },
+    {
+      "name": "MAX78002",
+      "detail": "Analog Devices · 2022",
+      "representative_parameters": 1340000,
+      "description": "Arm Cortex-M4 MCU with dedicated CNN acceleration and 2 MB weight storage supporting 1-, 2-, 4- and 8-bit weights. The 2 MB capacity is not a guarantee that all 2M-parameter models fit.",
+      "source": "https://www.analog.com/en/products/max78002.html"
+    },
+    {
+      "name": "GAP9",
+      "detail": "GreenWaves Technologies · 2020",
+      "representative_parameters": 209300,
+      "description": "Parallel RISC-V processor with DSP and neural-network acceleration for low-power hearables and intelligent sensors. Year refers to the vendor’s hearables platform announcement; placement indicative.",
+      "source": "https://www.globenewswire.com/news-release/2020/10/15/2109142/0/en/greenwaves-technologies-announces-next-generation-gap9-hearables-platform-using-globalfoundries-22fdx-solution.html"
+    },
+    {
+      "name": "NDP120",
+      "detail": "Syntiant · 2021",
+      "representative_parameters": 100000,
+      "description": "Dedicated always-on audio and sensor neural processor supporting CNNs, RNNs and fully connected networks. Retained as a low-power historical reference alongside NDP250.",
+      "source": "https://www.syntiant.com/platform/chips-and-hardware/ndp120/"
+    },
+    {
+      "name": "Kria K26 SOM",
+      "detail": "AMD / Xilinx · 2021",
+      "representative_parameters": 10000000,
+      "description": "Zynq UltraScale+ MPSoC module combining Arm processors and programmable logic for configurable vision acceleration. Performance depends on the FPGA design and deployed model.",
+      "source": "https://www.amd.com/en/products/system-on-modules/kria/k26.html"
+    },
+    {
+      "name": "Hailo-15H",
+      "detail": "Hailo · 2023",
+      "representative_parameters": 10000000,
+      "description": "Vision SoC combining image processing and a neural-network core rated at up to 20 TOPS for smart cameras.",
+      "source": "https://hailo.ai/products/ai-vision-processors/hailo-15h-ai-vision-processor/"
     }
   ],
   "models": [
@@ -448,9 +483,30 @@
     {
       "name": "Gemma 4 E2B",
       "parameters": 5100000000,
-      "description": "Multimodal model with 2.3B effective parameters and 5.1B total including per-layer embeddings. Positioned by total parameters; runtime fit depends on implementation.",
+      "description": "Multimodal model: 5.1B total parameters including embeddings, 2.3B effective parameters. Chart uses total parameters; actual runtime memory depends on embedding handling and quantisation.",
       "source": "https://huggingface.co/google/gemma-4-E2B",
       "weight_storage": "~2.55 GB (INT4, weights only)"
+    },
+    {
+      "name": "MobileNetV2 (1.0)",
+      "parameters": 3400000,
+      "description": "Image classifier using inverted residual blocks and linear bottlenecks; standard 1.0-width classification variant.",
+      "source": "https://arxiv.org/abs/1801.04381",
+      "weight_storage": "~3.4 MB (INT8, weights only)"
+    },
+    {
+      "name": "MobileSAM",
+      "parameters": 9660000,
+      "description": "Lightweight promptable image segmentation model; parameter count includes the full encoder and mask-decoder pipeline.",
+      "source": "https://github.com/chaoningzhang/mobilesam",
+      "weight_storage": "~9.66 MB (INT8, weights only)"
+    },
+    {
+      "name": "MobileBERT",
+      "parameters": 25300000,
+      "description": "Compact BERT encoder for mobile natural-language understanding, classification and extractive question answering; 25.3M parameters in the original paper.",
+      "source": "https://aclanthology.org/2020.acl-main.195/",
+      "weight_storage": "~25.3 MB (INT8, weights only)"
     }
   ],
   "boundaries": [
@@ -479,6 +535,10 @@
           "name": "Electrical load monitoring",
           "description": "Identify appliance usage from measured electrical signals.",
           "source": "https://www.ti.com/en-us/technologies/edge-ai/use-cases/non-intrusive-load-monitoring"
+        },
+        {
+          "name": "Always-on audio sensing",
+          "description": "Detect acoustic events or speech activity in battery-powered devices."
         }
       ]
     },
@@ -537,6 +597,14 @@
         {
           "name": "Semantic search",
           "description": "Encode text into embeddings for local similarity search."
+        },
+        {
+          "name": "Promptable image segmentation",
+          "description": "Generate object masks from points or boxes."
+        },
+        {
+          "name": "Extractive question answering",
+          "description": "Identify an answer span in a supplied passage using a compact language encoder."
         }
       ]
     },
