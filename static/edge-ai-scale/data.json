@@ -1,0 +1,621 @@
+{
+  "title": "The Scale of Edge AI",
+  "intro": "Sometimes the space of edge AI is hard to understand, and relative scales of processor performance and application complexity are confusing. This chart attempts to place chips and models in to broadly defined classes. It is not intended as an objective performance ranking.",
+  "reviewed": "2026-12-08",
+  "chips": [
+    {
+      "name": "ESP32-S3",
+      "detail": "Espressif · 2020",
+      "description": "Dual-core Xtensa LX7 Wi-Fi/Bluetooth LE MCU with vector instructions for neural-network inference.",
+      "source": "https://www.espressif.com/en/products/socs/esp32-s3",
+      "representative_parameters": 100000
+    },
+    {
+      "name": "Apollo510",
+      "detail": "Ambiq · 2024",
+      "description": "Energy-efficient Cortex-M55 MCU with Helium vector processing at up to 250 MHz; intended for battery-powered audio, sensing and wearable AI.",
+      "source": "https://ambiq.com/product/apollo510/",
+      "representative_parameters": 100000
+    },
+    {
+      "name": "MCX N94",
+      "detail": "NXP · 2022",
+      "description": "Dual Cortex-M33 MCU with integrated eIQ Neutron NPU for local audio and sensor inference.",
+      "source": "https://www.nxp.com/products/MCX-N94-N54-N53-N52-N24",
+      "representative_parameters": 100000
+    },
+    {
+      "name": "MSPM0G5187",
+      "detail": "Texas Instruments · 2026",
+      "description": "80 MHz Cortex-M0+ MCU with TinyEngine NPU for low-cost sensor inference.",
+      "source": "https://www.ti.com/product/MSPM0G5187",
+      "representative_parameters": 100000
+    },
+    {
+      "name": "nRF54LM20B",
+      "detail": "Nordic Semiconductor · 2026",
+      "description": "Low-power wireless Cortex-M33 SoC with Axon NPU, 512 KB RAM and 2 MB non-volatile memory for embedded inference.",
+      "source": "https://www.nordicsemi.com/Products/Technologies/Edge-AI/Axon-NPU",
+      "benchmark": "MLPerf Tiny, Axon NPU at 128 MHz: DS-CNN 4.5 ms; ResNet-8 17.9 ms; visual wake words 14.4 ms; autoencoder 1.3 ms per inference.",
+      "representative_parameters": 100000
+    },
+    {
+      "name": "MAX78000",
+      "detail": "Maxim Integrated · 2020",
+      "description": "Microcontroller with a dedicated convolutional neural network accelerator and 442 KB of weight memory.",
+      "source": "https://www.analog.com/en/products/MAX78000.html",
+      "representative_parameters": 2000000
+    },
+    {
+      "name": "STM32N6x7",
+      "detail": "STMicroelectronics · 2024",
+      "description": "Cortex-M55 MCU with Neural-ART NPU rated at 600 GOPS and 4.2 MB SRAM.",
+      "source": "https://www.st.com/en/microcontrollers-microprocessors/stm32n6x7/products.html",
+      "representative_parameters": 2000000
+    },
+    {
+      "name": "Sony IMX500",
+      "detail": "Sony Semiconductor Solutions · 2020",
+      "description": "Intelligent image sensor with integrated neural inference for processing images within the sensor pipeline.",
+      "source": "https://www.aitrios.sony-semicon.com/edge-ai-devices/imx500",
+      "representative_parameters": 2000000
+    },
+    {
+      "name": "PSOC Edge E84",
+      "detail": "Infineon · 2024",
+      "description": "Cortex-M55 and Cortex-M33 MCU with Ethos-U55 and low-power NNLite neural acceleration.",
+      "source": "https://www.infineon.com/products/microcontroller/32-bit-psoc-arm-cortex/32-bit-psoc-edge-arm/psoc-edge-e84",
+      "representative_parameters": 2000000
+    },
+    {
+      "name": "NDP250",
+      "detail": "Syntiant · 2024",
+      "description": "Dedicated low-power neural processor supporting more than six million 8-bit neural parameters, according to Syntiant; suitable for audio and vision.",
+      "source": "https://www.syntiant.com/platform/chips-and-hardware/ndp250/",
+      "representative_parameters": 2000000
+    },
+    {
+      "name": "Ensemble E8",
+      "detail": "Alif Semiconductor · 2025",
+      "description": "Fusion processor combining Cortex-A32/M55 cores and Ethos-U85 acceleration for supported vision and transformer models.",
+      "source": "https://alifsemi.com/ensemble-e8-series/",
+      "representative_parameters": 2000000
+    },
+    {
+      "name": "Coral Edge TPU",
+      "detail": "Google · 2019",
+      "description": "Edge TPU accelerator rated at 4 TOPS for compatible fully quantised TensorFlow Lite models.",
+      "source": "https://www.coral.withgoogle.com/products/accelerator-module/",
+      "representative_parameters": 10000000
+    },
+    {
+      "name": "Hailo-8L",
+      "detail": "Hailo · 2023",
+      "description": "13 TOPS neural accelerator for supported computer vision models.",
+      "source": "https://github.com/hailo-ai/hailo_model_zoo/blob/master/docs/public_models/HAILO8L/HAILO8L_object_detection.rst",
+      "benchmark": "YOLO11s: 91.9 FPS (640 × 640, batch 1, vendor accelerator benchmark; not end-to-end video).",
+      "representative_parameters": 10000000
+    },
+    {
+      "name": "Hailo-8",
+      "detail": "Hailo · 2019",
+      "description": "26 TOPS neural accelerator for supported computer vision models.",
+      "source": "https://github.com/hailo-ai/hailo_model_zoo/blob/master/docs/public_models/HAILO8/HAILO8_object_detection.rst",
+      "benchmark": "YOLO11s: 111 FPS (640 × 640, batch 1, vendor accelerator benchmark; not end-to-end video).",
+      "representative_parameters": 10000000
+    },
+    {
+      "name": "Rockchip RK3588",
+      "detail": "Rockchip · 2022",
+      "description": "Embedded SoC with Cortex-A76/A55 CPU, Mali GPU and 6 TOPS NPU. Model support depends on the runtime and operators.",
+      "source": "https://www.rock-chips.com/a/en/products/RK35_Series/2022/0926/1660.html",
+      "representative_parameters": 100000000
+    },
+    {
+      "name": "Google Coral NPU (Astra SL2619)",
+      "detail": "Synaptics / Google Research · 2026",
+      "description": "Synaptics Astra SoC with Google Research Coral NPU architecture and 1 TOPS Torq engine. Google announced future 64-bit Coral and CHERI support in October 2026; CHERI is not established for this silicon.",
+      "source": "https://developers.googleblog.com/unifying-edge-ai-how-coral-npus-open-standard-brings-portable-energy-viable-intelligence-from-model-to-silicon/",
+      "representative_parameters": 100000000
+    },
+    {
+      "name": "Hailo-10H",
+      "detail": "Hailo · 2025",
+      "description": "Accelerator for supported vision and generative models, rated at 40 INT4 or 20 INT8 TOPS.",
+      "source": "https://hailo.ai/products/hailo-software/model-explorer/generative-ai/qwen2-5-1-5b/",
+      "benchmark": "Qwen2.5-1.5B-Instruct: 7.32 tokens/s; time to first token 0.37 s (A8W4, 2048 context, vendor benchmark).",
+      "representative_parameters": 1000000000
+    },
+    {
+      "name": "Jetson Orin Nano 4GB",
+      "detail": "NVIDIA · 2023",
+      "description": "Embedded GPU module with 4 GB shared memory; suitable for vision and selected compact quantised language models.",
+      "source": "https://developer.nvidia.com/embedded/jetson-modules/",
+      "representative_parameters": 1000000000
+    },
+    {
+      "name": "Jetson Orin Nano Super 8GB",
+      "detail": "NVIDIA · 2024",
+      "description": "8 GB shared-memory developer kit rated at up to 67 sparse INT8 TOPS. Super is a performance update to existing Orin Nano hardware.",
+      "source": "https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/",
+      "benchmark": "Llama 3.2 3B: 43.07 tokens/s; Llama 3.1 8B: 19.14 tokens/s (INT4, MLC, vendor benchmark; 8B instruction variant not specified).",
+      "representative_parameters": 4000000000
+    },
+    {
+      "name": "Raspberry Pi 5 (8GB)",
+      "detail": "Broadcom / Raspberry Pi · 2023",
+      "description": "BCM2712-based board with quad-core Cortex-A76 CPU and 8 GB RAM; quantised text models may run on the CPU. No integrated NPU; throughput is workload dependent.",
+      "source": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+      "representative_parameters": 4000000000
+    },
+    {
+      "name": "ESP32-P4",
+      "detail": "Espressif · 2023",
+      "representative_parameters": 250000,
+      "description": "Dual-core RISC-V MCU with vector instructions and external PSRAM support for local vision and audio. No CHERI support established.",
+      "source": "https://www.espressif.com/en/products/socs/esp32-p4"
+    },
+    {
+      "name": "AM13Ex",
+      "detail": "Texas Instruments · 2026",
+      "representative_parameters": 200000,
+      "description": "Cortex-M33 real-time control MCU family with TinyEngine NPU, designed for embedded inference alongside motor control.",
+      "source": "https://edgeworker.ti.com/en-us/about-ti/newsroom/news-releases/2026/2026-03-10-ti-expands-microcontroller-portfolio-and-software-ecosystem-to-enable-edge-ai-in-every-device"
+    },
+    {
+      "name": "Astra SR200 series",
+      "detail": "Synaptics · 2026",
+      "representative_parameters": 2000000,
+      "description": "Second-generation Google Coral NPU microcontrollers: SR210 200 GOPS, SR230 300 GOPS, SR250 400 GOPS (vendor peak ratings). RISC-V vector support; CHERI is not established for these chips.",
+      "source": "https://www.synaptics.com/company/news/synaptics-astra-sr200-series-multimodal-edge-ai-processors"
+    },
+    {
+      "name": "RA8P1",
+      "detail": "Renesas · 2025",
+      "representative_parameters": 2000000,
+      "description": "Cortex-M85 MCU up to 1 GHz with Ethos-U55 NPU rated at 256 GOPS for vision, audio and real-time analytics.",
+      "source": "https://www.renesas.com/en/products/ra8p1"
+    },
+    {
+      "name": "Atomiq110",
+      "detail": "Ambiq · 2026",
+      "representative_parameters": 2500000,
+      "description": "Announced ultra-low-power SoC with Ethos-U85 NPU and 12 nm SPOT technology. Vendor describes tens of GOPS even at 100 MHz in ultra-low-power mode. Production targeted for 2027; chart placement provisional.",
+      "source": "https://ir.ambiq.com/news/news-details/2026/Ambiq-Reveals-12nm-SPOT-Platform-Enabling-Operation-Down-to-300mV-for-Atomiq/default.aspx"
+    },
+    {
+      "name": "Kendryte K230",
+      "detail": "Canaan · 2022",
+      "representative_parameters": 25600000,
+      "description": "Dual RISC-V C908 cores with RVV 1.0 and KPU neural accelerator for embedded vision. No CHERI support established.",
+      "source": "https://www.kendryte.com/product/k230",
+      "benchmark": "ResNet-50: ≥85 FPS (INT8, vendor typical network performance; batch and exact variant not stated)."
+    },
+    {
+      "name": "i.MX 8M Plus",
+      "detail": "NXP · 2020",
+      "representative_parameters": 10000000,
+      "description": "Embedded Cortex-A53 application processor with integrated NPU rated at up to 2.3 TOPS for vision inference.",
+      "source": "https://www.nxp.com/products/i.MX8MPLUS"
+    },
+    {
+      "name": "TDA4VM",
+      "detail": "Texas Instruments · 2020",
+      "representative_parameters": 25600000,
+      "description": "Jacinto 7 embedded SoC with C7x DSP and matrix accelerator rated at up to 8 INT8 TOPS for perception.",
+      "source": "https://www.ti.com/product/TDA4VM"
+    },
+    {
+      "name": "i.MX 95",
+      "detail": "NXP · 2023",
+      "representative_parameters": 100000000,
+      "description": "Embedded application processor with eIQ Neutron NPU for machine vision and edge inference.",
+      "source": "https://www.nxp.com/products/i.MX95"
+    },
+    {
+      "name": "QCS6490",
+      "detail": "Qualcomm · 2021",
+      "representative_parameters": 1000000000,
+      "description": "Embedded SoC with Kryo CPU, Adreno GPU and Hexagon NPU rated at up to 12 dense TOPS. Model support depends on runtime and memory.",
+      "source": "https://www.qualcomm.com/internet-of-things/products/q6-series/qcs6490"
+    },
+    {
+      "name": "Dragonwing IQ8 (VENTUNO Q)",
+      "detail": "Qualcomm / Arduino · 2026",
+      "representative_parameters": 4000000000,
+      "description": "Compact robotics platform with IQ8-series processor rated at up to 40 dense TOPS, plus a separate STM32H5 real-time controller.",
+      "source": "https://www.qualcomm.com/news/releases/2026/03/arduino-announces-arduino-ventuno-q----powered-by-qualcomm-drago"
+    }
+  ],
+  "models": [
+    {
+      "name": "MLPerf Tiny DS-CNN",
+      "parameters": 24900,
+      "description": "Reference keyword-spotting network for MLPerf Tiny; approximately 25K total parameters (counts differ depending on treatment of batch normalisation).",
+      "source": "https://doi.org/10.1145/3801487.3806371",
+      "weight_storage": "~25 KB (INT8, weights only)"
+    },
+    {
+      "name": "MLPerf Tiny ResNet-8",
+      "parameters": 76200,
+      "description": "Compact image classifier for the CIFAR-10 benchmark; approximately 76K trainable parameters reported in a 2026 system-level study.",
+      "source": "https://doi.org/10.1145/3801487.3806371",
+      "weight_storage": "~76 KB (INT8, weights only)"
+    },
+    {
+      "name": "MLPerf Tiny visual wake words",
+      "parameters": 209300,
+      "description": "Small MobileNet-based person-presence classifier; approximately 209K trainable parameters reported in a 2026 study.",
+      "source": "https://doi.org/10.1145/3801487.3806371",
+      "weight_storage": "~209 KB (INT8, weights only)"
+    },
+    {
+      "name": "MLPerf Tiny autoencoder (approx.)",
+      "parameters": 264000,
+      "description": "Fully connected autoencoder for detecting abnormal machine sounds in the ToyADMOS benchmark. Approximate 264K parameter count for the reference implementation; the benchmark paper reports a 270 KB TFLite model file, not a parameter count.",
+      "weight_storage": "~264 KB (INT8, weights only)",
+      "source": "https://arxiv.org/abs/2106.07597"
+    },
+    {
+      "name": "YOLO26n",
+      "parameters": 2400000,
+      "description": "2026 end-to-end object detector designed for efficient edge deployment; 2.4M parameters for the detection variant.",
+      "source": "https://docs.ultralytics.com/models/yolo26",
+      "weight_storage": "~2.4 MB (INT8, weights only)"
+    },
+    {
+      "name": "MobileNetV3 Small",
+      "parameters": 2900000,
+      "description": "Lightweight image classifier designed for mobile CPUs; the original paper lists 2.9M parameters for the 1.0-width Small variant.",
+      "source": "https://arxiv.org/abs/1905.02244",
+      "weight_storage": "~2.9 MB (INT8, weights only)"
+    },
+    {
+      "name": "YOLO11n",
+      "parameters": 2600000,
+      "description": "Compact single-stage object detector for locating objects in images.",
+      "source": "https://docs.ultralytics.com/models/yolo11",
+      "weight_storage": "~2.6 MB (INT8, weights only)"
+    },
+    {
+      "name": "YOLO11s",
+      "parameters": 9400000,
+      "description": "Small object detector with more capacity than the nano variant.",
+      "source": "https://docs.ultralytics.com/models/yolo11",
+      "weight_storage": "~9.4 MB (INT8, weights only)"
+    },
+    {
+      "name": "ResNet-50 (v1.5)",
+      "parameters": 25600000,
+      "description": "50-layer residual image classifier; the Microsoft model card reports 25.6M parameters for the v1.5 variant.",
+      "source": "https://huggingface.co/microsoft/resnet-50",
+      "weight_storage": "~25.6 MB (INT8, weights only)"
+    },
+    {
+      "name": "Whisper Tiny",
+      "parameters": 39000000,
+      "description": "Smallest Whisper speech-to-text model.",
+      "source": "https://github.com/openai/whisper/blob/main/model-card.md",
+      "weight_storage": "~39 MB (INT8, weights only)"
+    },
+    {
+      "name": "Whisper Base",
+      "parameters": 74000000,
+      "description": "74M-parameter speech recognition model.",
+      "source": "https://github.com/openai/whisper/blob/main/model-card.md",
+      "weight_storage": "~74 MB (INT8, weights only)"
+    },
+    {
+      "name": "SmolLM2 135M",
+      "parameters": 135000000,
+      "description": "Compact text language model from Hugging Face.",
+      "source": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M",
+      "weight_storage": "~135 MB (INT8, weights only)"
+    },
+    {
+      "name": "Gemma 3 270M",
+      "parameters": 270000000,
+      "description": "Small Google language model for lightweight text tasks.",
+      "source": "https://huggingface.co/google/gemma-3-270m",
+      "weight_storage": "~270 MB (INT8, weights only)"
+    },
+    {
+      "name": "Qwen3 0.6B",
+      "parameters": 600000000,
+      "description": "Compact text language model in the Qwen3 family.",
+      "source": "https://huggingface.co/Qwen/Qwen3-0.6B",
+      "weight_storage": "~300 MB (INT4, weights only)"
+    },
+    {
+      "name": "Qwen3.5 0.8B",
+      "parameters": 800000000,
+      "description": "Compact 2026 image-and-text model; nominal family size, not a verified count for every checkpoint.",
+      "source": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+      "weight_storage": "~400 MB (INT4, weights only)"
+    },
+    {
+      "name": "Llama 3.2 1B",
+      "parameters": 1000000000,
+      "description": "Small text language model from Meta.",
+      "source": "https://huggingface.co/meta-llama/Llama-3.2-1B",
+      "weight_storage": "~500 MB (INT4, weights only)"
+    },
+    {
+      "name": "Qwen2.5 1.5B Instruct",
+      "parameters": 1540000000,
+      "description": "Instruction-tuned text language model.",
+      "source": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+      "weight_storage": "~770 MB (INT4, weights only)"
+    },
+    {
+      "name": "SmolLM2 1.7B",
+      "parameters": 1700000000,
+      "description": "Compact language model with 1.7 billion parameters.",
+      "source": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B",
+      "weight_storage": "~850 MB (INT4, weights only)"
+    },
+    {
+      "name": "Llama 3.2 3B",
+      "parameters": 3000000000,
+      "description": "Three-billion-parameter text language model from Meta.",
+      "source": "https://huggingface.co/meta-llama/Llama-3.2-3B",
+      "weight_storage": "~1.5 GB (INT4, weights only)"
+    },
+    {
+      "name": "Qwen3 4B",
+      "parameters": 4000000000,
+      "description": "Four-billion-parameter Qwen3 text language model.",
+      "source": "https://huggingface.co/Qwen/Qwen3-4B",
+      "weight_storage": "~2 GB (INT4, weights only)"
+    },
+    {
+      "name": "Qwen3.5 4B",
+      "parameters": 4000000000,
+      "description": "Compact multimodal model for image and text understanding. Nominal family size; runtime memory includes vision processing.",
+      "source": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "weight_storage": "~2 GB (INT4, weights only)"
+    },
+    {
+      "name": "Qwen3 8B",
+      "parameters": 8000000000,
+      "description": "Dense text language model; fitting quantised weights does not guarantee enough runtime memory on an 8 GB system.",
+      "source": "https://huggingface.co/Qwen/Qwen3-8B",
+      "weight_storage": "~4 GB (INT4, weights only)"
+    },
+    {
+      "name": "Llama 3.1 8B Instruct",
+      "parameters": 8000000000,
+      "description": "Instruction-tuned text language model.",
+      "source": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+      "weight_storage": "~4 GB (INT4, weights only)"
+    },
+    {
+      "name": "YAMNet",
+      "parameters": 3700000,
+      "description": "MobileNet-based audio event classifier with 521 output classes; developer reports 3.7M weights.",
+      "source": "https://github.com/tensorflow/models/blob/master/research/audioset/yamnet/README.md",
+      "weight_storage": "~3.7 MB (INT8, weights only)"
+    },
+    {
+      "name": "all-MiniLM-L6-v2",
+      "parameters": 22700000,
+      "description": "Compact sentence embedding model for semantic search and similarity.",
+      "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+      "weight_storage": "~22.7 MB (INT8, weights only)"
+    },
+    {
+      "name": "SmolVLM 256M Instruct",
+      "parameters": 256000000,
+      "description": "Small image-to-text model; nominal family parameter count.",
+      "source": "https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct",
+      "weight_storage": "~256 MB (INT8, weights only)"
+    },
+    {
+      "name": "LFM2 350M",
+      "parameters": 350000000,
+      "description": "Hybrid language model combining short convolutions and gated processing for on-device inference.",
+      "source": "https://huggingface.co/LiquidAI/LFM2-350M",
+      "weight_storage": "~175 MB (INT4, weights only)"
+    },
+    {
+      "name": "LFM2 700M",
+      "parameters": 700000000,
+      "description": "Compact hybrid language model designed for low-latency on-device inference.",
+      "source": "https://huggingface.co/LiquidAI/LFM2-700M",
+      "weight_storage": "~350 MB (INT4, weights only)"
+    },
+    {
+      "name": "SmolVLM2 500M Video Instruct",
+      "parameters": 500000000,
+      "description": "Compact image and video understanding model; nominal family size.",
+      "source": "https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+      "weight_storage": "~250 MB (INT4, weights only)"
+    },
+    {
+      "name": "Qwen3.5 2B",
+      "parameters": 2000000000,
+      "description": "Compact multimodal model for text and visual understanding; nominal family size.",
+      "source": "https://huggingface.co/Qwen/Qwen3.5-2B",
+      "weight_storage": "~1 GB (INT4, weights only)"
+    },
+    {
+      "name": "Phi-4-mini-instruct",
+      "parameters": 3800000000,
+      "description": "Microsoft instruction-tuned compact language model.",
+      "source": "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+      "weight_storage": "~1.9 GB (INT4, weights only)"
+    },
+    {
+      "name": "Gemma 4 E2B",
+      "parameters": 5100000000,
+      "description": "Multimodal model with 2.3B effective parameters and 5.1B total including per-layer embeddings. Positioned by total parameters; runtime fit depends on implementation.",
+      "source": "https://huggingface.co/google/gemma-4-E2B",
+      "weight_storage": "~2.55 GB (INT4, weights only)"
+    }
+  ],
+  "boundaries": [
+    {
+      "name": "TinyML",
+      "min": 10000,
+      "max": 300000,
+      "applications": [
+        {
+          "name": "Wake words",
+          "description": "Detect a short spoken trigger without sending audio to the cloud."
+        },
+        {
+          "name": "Vibration monitoring",
+          "description": "Identify unusual vibration patterns in machinery."
+        },
+        {
+          "name": "Sensor classification",
+          "description": "Assign labels to local sensor readings."
+        },
+        {
+          "name": "Wearable activity recognition",
+          "description": "Recognise activity from accelerometer or other wearable sensor signals."
+        },
+        {
+          "name": "Electrical load monitoring",
+          "description": "Identify appliance usage from measured electrical signals.",
+          "source": "https://www.ti.com/en-us/technologies/edge-ai/use-cases/non-intrusive-load-monitoring"
+        }
+      ]
+    },
+    {
+      "name": "Embedded perception",
+      "min": 300000,
+      "max": 5000000,
+      "applications": [
+        {
+          "name": "Presence detection",
+          "description": "Identify whether a person or object is present."
+        },
+        {
+          "name": "Embedded vision",
+          "description": "Analyse camera images directly on an embedded device."
+        },
+        {
+          "name": "Gesture recognition",
+          "description": "Recognise simple movements or hand gestures."
+        },
+        {
+          "name": "Acoustic event detection",
+          "description": "Identify selected sounds such as alarms or equipment events locally."
+        },
+        {
+          "name": "Audio event classification",
+          "description": "Classify environmental sounds using a compact audio network."
+        }
+      ]
+    },
+    {
+      "name": "Dedicated vision",
+      "min": 5000000,
+      "max": 30000000,
+      "applications": [
+        {
+          "name": "Object detection",
+          "description": "Locate and classify objects in camera frames."
+        },
+        {
+          "name": "Quality inspection",
+          "description": "Find visual defects on a production line."
+        },
+        {
+          "name": "Video analytics",
+          "description": "Extract useful events or counts from video streams."
+        },
+        {
+          "name": "Pose estimation",
+          "description": "Estimate body landmarks for interaction, ergonomics or motion analysis."
+        },
+        {
+          "name": "Semantic segmentation",
+          "description": "Assign a class to each image pixel for scene understanding."
+        },
+        {
+          "name": "Semantic search",
+          "description": "Encode text into embeddings for local similarity search."
+        }
+      ]
+    },
+    {
+      "name": "Flexible edge inference",
+      "min": 30000000,
+      "max": 300000000,
+      "applications": [
+        {
+          "name": "Speech recognition",
+          "description": "Convert spoken audio into text locally."
+        },
+        {
+          "name": "Voice interfaces",
+          "description": "Allow users to interact with devices through speech."
+        },
+        {
+          "name": "Local commands",
+          "description": "Interpret short instructions without a cloud connection."
+        },
+        {
+          "name": "Offline transcription",
+          "description": "Convert recorded speech into text without a network connection."
+        },
+        {
+          "name": "Image captioning",
+          "description": "Generate a short description of an image using a compact vision-language model."
+        }
+      ]
+    },
+    {
+      "name": "Small generative AI",
+      "min": 300000000,
+      "max": 2000000000,
+      "applications": [
+        {
+          "name": "Local assistants",
+          "description": "Answer simple questions or perform local text tasks."
+        },
+        {
+          "name": "Language interfaces",
+          "description": "Interpret natural-language input on embedded devices."
+        },
+        {
+          "name": "Robotics commands",
+          "description": "Translate user instructions into structured robot commands."
+        },
+        {
+          "name": "Structured command extraction",
+          "description": "Turn short requests into validated structured commands for an application."
+        },
+        {
+          "name": "Video understanding",
+          "description": "Answer questions about short video clips using a compact multimodal model."
+        }
+      ]
+    },
+    {
+      "name": "Larger local generative AI",
+      "min": 2000000000,
+      "max": 10000000000,
+      "applications": [
+        {
+          "name": "Local copilots",
+          "description": "Provide on-device assistance for text or workflow tasks."
+        },
+        {
+          "name": "Multimodal interfaces",
+          "description": "Combine inputs such as images, speech and text using suitable models."
+        },
+        {
+          "name": "Robotics perception and planning",
+          "description": "Combine perception and planning components in a robot."
+        },
+        {
+          "name": "Visual question answering",
+          "description": "Answer questions about camera images using a supported vision-language model."
+        }
+      ]
+    }
+  ]
+}

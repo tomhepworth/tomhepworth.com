@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Edge AI Scale
+  </title>
+  <link href="./chart.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <main>
+   <header>
+    <h1 id="title">
+        Edge AI Scale
+    </h1>
+    <p id="intro">
+    </p>
+    <p class="muted">
+        Contributions welcome, contact Tom Hepworth. Please report any errors.
+    </p>
+    <div class="toolbar">
+     <span class="status" id="status" role="status">
+     </span>
+    </div>
+    <div aria-live="polite" class="modelinfo" id="info">
+     Hover or tap any example for a brief explanation. 
+    </div>
+   </header>
+   <section class="sticky">
+    <div class="overview">
+     <strong id="current">
+      Capability scale
+     </strong>
+     <svg aria-label="Jump to a capability level" id="overview" role="group" viewBox="0 0 600 54">
+     </svg>
+    </div>
+    <div class="head">
+     <div>
+      Parameters
+     </div>
+     <div>
+      Chips
+     </div>
+     <div>
+      Example models
+     </div>
+     <div>
+      Example applications
+     </div>
+    </div>
+   </section>
+   <div class="chart" id="chart">
+   </div>
+   <footer class="footer">
+    Illustrative hardware groupings, not a verified compatibility matrix or ranking by TOPS. Models are placed by parameter count; Hardware bands use indicative model-size reference values, not measured capacity limits. Weight estimates are theoretical decimal storage at the stated precision, excluding quantisation metadata, activations and runtime memory. Some inference may use host CPUs or require model conversion. Years indicate announcement or release. Last reviewed: 8 December 2026.
+   </footer>
+  </main>
+  <div aria-label="Example details" class="tooltip" hidden="" id="tooltip" role="group">
+  </div>
+   <script>
+    'use strict';
+    const $ = id => document.getElementById(id), log = Math.log10;
+    let data, selected = null;
+    const SVG = 'http://www.w3.org/2000/svg';
+    const fmt = n => n >= 1e9 ? (n / 1e9).toLocaleString('en-GB') + 'B' : n >= 1e6 ? (n / 1e6).toLocaleString('en-GB') + 'M' : n >= 1e3 ? (n / 1e3).toLocaleString('en-GB') + 'K' : String(n);
+    const bytes = n => n >= 1e9 ? (n / 1e9).toLocaleString('en-GB', { maximumFractionDigits: 2 }) + ' GB' : n >= 1e6 ? (n / 1e6).toLocaleString('en-GB', { maximumFractionDigits: 2 }) + ' MB' : (n / 1e3).toLocaleString('en-GB', { maximumFractionDigits: 2 }) + ' KB';
+
+    function el(tag, cls, text) {
+        const e = document.createElement(tag);
+        if (cls) {
+            e.className = cls;
+        }
+        if (text !== undefined) {
+            e.textContent = text;
+        }
+        return e;
+    }
+
+    function svg(tag, attrs, text) {
+        const e = document.createElementNS(SVG, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+            e.setAttribute(k, v);
+        }
+        if (text) {
+            e.textContent = text;
+        }
+        return e;
+    }
+
+    // Validate and group the flat dataset. The original arrays are never mutated.
+    // Chips use an editorial model-size reference, not a measured capacity limit.
+    function groupDataset(dataset) {
+        if (!dataset || !Array.isArray(dataset.boundaries) ||
+            !dataset.boundaries.length || !Array.isArray(dataset.chips) ||
+            !Array.isArray(dataset.models)) {
+            throw new Error('Expected boundaries, chips and models arrays.');
+        }
+
+        const levels = [...dataset.boundaries]
+            .sort((a, b) => a.min - b.min)
+            .map(boundary => ({ ...boundary, chips: [], models: [] }));
+
+        for (const [index, level] of levels.entries()) {
+            if (!Number.isFinite(level.min) || !Number.isFinite(level.max) ||
+                level.min <= 0 || level.max <= level.min ||
+                (index > 0 && level.min !== levels[index - 1].max) ||
+                !Array.isArray(level.applications)) {
+                throw new Error('Boundaries must be positive, contiguous ranges with applications arrays.');
+            }
+        }
+
+        // Lower boundary inclusive, upper boundary exclusive, except the final band.
+        function findLevel(value, name) {
+            const level = levels.find((band, index) =>
+                Number.isFinite(value) && value >= band.min &&
+                (value < band.max ||
+                    (index === levels.length - 1 && value === band.max))
+            );
+
+            if (!level) {
+                throw new Error(`Invalid or out-of-range parameter value for ${name}: ${value}`);
+            }
+            return level;
+        }
+
+        for (const chip of dataset.chips) {
+            findLevel(chip.representative_parameters, chip.name).chips.push(chip);
+        }
+
+        for (const model of dataset.models) {
+            findLevel(model.parameters, model.name).models.push(model);
+        }
+
+        for (const level of levels) {
+            level.chips.sort((a, b) => a.representative_parameters - b.representative_parameters || a.name.localeCompare(b.name));
+            level.models.sort((a, b) => a.parameters - b.parameters || a.name.localeCompare(b.name));
+        }
+
+        return { ...dataset, levels };
+    }
+
+    // Tooltip state and interaction.
+    let tipTarget = null;
+    const tip = $('tooltip');
+
+    function hideTip() {
+        tip.hidden = true;
+        if (tipTarget) {
+            tipTarget.removeAttribute('aria-describedby');
+        }
+        tipTarget = null;
+    }
+
+    function positionTip() {
+        if (!tipTarget) {
+            return;
+        }
+        const r = tipTarget.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) {
+            hideTip();
+            return;
+        }
+        const pad = 12;
+        tip.style.left = Math.max(pad, Math.min(r.left, innerWidth - tip.offsetWidth - pad)) + 'px';
+        tip.style.top = Math.max(pad, r.bottom + 8 + tip.offsetHeight <= innerHeight - pad ? r.bottom + 8 : r.top - tip.offsetHeight - 8) + 'px';
+    }
+    let closeTimer;
+
+    function cancelClose() { clearTimeout(closeTimer); }
+
+    function scheduleClose() {
+        cancelClose();
+        closeTimer = setTimeout(() => {
+            if (!tip.matches(':hover') && !tip.contains(document.activeElement) && document.activeElement !== tipTarget) {
+                hideTip();
+            }
+        }, 220);
+    }
+    tip.addEventListener('pointerenter', cancelClose);
+    tip.addEventListener('pointerleave', scheduleClose);
+    tip.addEventListener('focusout', scheduleClose);
+
+    function explain(b, item) {
+        b.classList.add('explain');
+        b.type = 'button';
+        function show() {
+            cancelClose();
+            hideTip();
+            tipTarget = b;
+            tip.replaceChildren(el('strong', '', item.name), el('span', '', item.description || 'No description provided.'));
+            if (item.weight_storage) {
+                tip.append(el('span', 'storage', 'Estimated weight storage: ' + item.weight_storage));
+            }
+            if (item.benchmark && !item.parameters) {
+                tip.append(el('span', 'storage', 'Benchmark: ' + item.benchmark));
+            }
+            if (item.source) {
+                const a = el('a', 'source-link', 'Source');
+                try {
+                    const u = new URL(item.source);
+                    if (u.protocol === 'https:' || u.protocol === 'http:') {
+                        a.href = u.href;
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                        tip.append(a);
+                    }
+                }
+                catch { }
+            }
+            tip.hidden = false;
+            b.setAttribute('aria-describedby', 'tooltip');
+            positionTip();
+        }
+        b.addEventListener('pointerenter', e => {
+            if (e.pointerType !== 'touch') {
+                show();
+            }
+        });
+        b.addEventListener('pointerleave', scheduleClose);
+        b.addEventListener('focus', show);
+        b.addEventListener('blur', scheduleClose);
+        b.addEventListener('click', show);
+        b.addEventListener('keydown', e => {
+            if (e.key === 'Tab' && !e.shiftKey && tipTarget === b && tip.querySelector('a')) {
+                e.preventDefault();
+                tip.querySelector('a').focus();
+            }
+        });
+        return b;
+    }
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            hideTip();
+        }
+    });
+    document.addEventListener('pointerdown', e => {
+        if (tipTarget && !tipTarget.contains(e.target) && !tip.contains(e.target)) {
+            hideTip();
+        }
+    });
+
+    // Build the number line and capability bands.
+
+    function render(d) {
+        hideTip();
+        data = groupDataset(d);
+        d = data;
+        selected = null;
+        $('info').textContent = 'Hover or tap any example for a brief explanation. Model weight estimates are in the tooltips.';
+        $('title').textContent = d.title || 'The Scale of Edge AI';
+        $('intro').textContent = d.intro || '';
+        document.title = $('title').textContent;
+        const chart = $('chart');
+        chart.replaceChildren();
+        const ov = $('overview');
+        ov.replaceChildren();
+        // Equal-width navigation segments over a logarithmic reference axis.
+        const overviewStart = 12;
+        const overviewWidth = 576;
+        const segmentWidth = overviewWidth / d.levels.length;
+        const scaleTicks = svg('g', {
+            'pointer-events': 'none',
+            'aria-hidden': 'true'
+        });
+
+        scaleTicks.append(svg('line', {
+            x1: overviewStart,
+            y1: 20,
+            x2: overviewStart + overviewWidth,
+            y2: 20,
+            stroke: '#999'
+        }));
+
+        // Keep the reference ticks at powers of ten, independent of navigation widths.
+        const minLog = log(d.levels[0].min);
+        const maxLog = log(d.levels.at(-1).max);
+
+        for (let power = Math.ceil(minLog); power <= Math.floor(maxLog); power++) {
+            const value = 10 ** power;
+            const x = overviewStart + (power - minLog) / (maxLog - minLog) * overviewWidth;
+            scaleTicks.append(
+                svg('line', { x1: x, y1: 15, x2: x, y2: 25, stroke: '#777' }),
+                svg('text', {
+                    x: x,
+                    y: 42,
+                    'text-anchor': 'middle',
+                    'font-size': 12,
+                    fill: '#555'
+                }, fmt(value))
+            );
+        }
+
+        d.levels.forEach((l, i) => {
+            const band = el('section', 'band');
+            band.id = 'level-' + i;
+            band.dataset.index = i;
+            band.setAttribute('aria-label', l.name);
+            const span = log(l.max) - log(l.min);
+            band.style.minHeight = (span * 370) + 'px';
+            const axis = el('div', 'axis');
+            for (let p = Math.ceil(log(l.min)); p <= Math.floor(log(l.max)); p++) {
+                const n = 10 ** p;
+                if (n === l.max && i !== d.levels.length - 1) {
+                    continue;
+                }
+                const tick = el('span', 'tick major' + (n === l.max ? ' end' : ''), fmt(n));
+                tick.style.top = ((p - log(l.min)) / span * 100) + '%';
+                axis.append(tick);
+            }
+            const chips = el('div', 'cell');
+            chips.append(el('h2', 'levelname', l.name));
+            for (const c of l.chips) {
+                const item = el('div', 'chip');
+                item.append(explain(el('button', '', c.name), c), el('span', 'detail', c.detail || ''));
+                chips.append(item);
+            }
+            const models = el('div', 'models');
+            const apps = el('div', 'cell apps');
+            for (const a of l.applications) {
+                const item = typeof a === 'string' ? { name: a } : a;
+                const p = el('p');
+                p.append(explain(el('button', '', item.name), item));
+                apps.append(p);
+            }
+            band.append(axis, chips, models, apps);
+            chart.append(band);
+            const group = svg('g', { tabindex: 0, role: 'button', 'aria-label': 'Jump to ' + l.name, 'data-nav': i, style: 'cursor:pointer' });
+            const segmentX = overviewStart + i * segmentWidth;
+            group.append(svg('rect', {
+                x: segmentX + 0.5,
+                y: 7,
+                width: Math.max(0, segmentWidth - 1),
+                height: 26,
+                fill: '#356b68',
+                opacity: 0.07
+            }));
+            const jump = () => band.scrollIntoView({ block: 'start' });
+            group.addEventListener('click', jump);
+            group.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    jump();
+                }
+            });
+            ov.append(group);
+            for (const m of [...l.models].sort((a, b) => a.parameters - b.parameters)) {
+                const marker = el('div', 'model');
+                const b = el('button');
+                b.type = 'button';
+                const txt = el('span');
+                txt.append(el('span', 'modelname', m.name), el('span', 'detail', fmt(m.parameters)));
+                b.append(el('span', 'dot'), txt);
+                explain(b, m);
+                marker.append(b);
+                marker.dataset.params = m.parameters;
+                models.append(marker);
+            }
+        });
+        ov.append(scaleTicks);
+        layout();
+        active();
+    }
+
+    // Measure bands and prevent model labels from overlapping.
+
+    function layout() {
+        if (!data) {
+            return;
+        }
+        const bands = [...document.querySelectorAll('.band')];
+        let density = 370;
+        bands.forEach((band, i) => { const l = data.levels[i], span = log(l.max) - log(l.min); const cells = [...band.querySelectorAll('.cell')]; const content = Math.max(...cells.map(c => { const s = getComputedStyle(c); return [...c.children].reduce((n, e) => { const es = getComputedStyle(e); return n + e.offsetHeight + parseFloat(es.marginTop) + parseFloat(es.marginBottom); }, 0) + parseFloat(s.paddingTop) + parseFloat(s.paddingBottom); }), 0); const markers = [...band.querySelectorAll('.model')].reduce((n, e) => n + e.offsetHeight + 14, 14); density = Math.max(density, (Math.max(content, markers) + 12) / span); });
+        bands.forEach((band, i) => { const l = data.levels[i]; band.style.minHeight = Math.ceil((log(l.max) - log(l.min)) * density) + 'px'; });
+        bands.forEach((band, i) => {
+            const l = data.levels[i], h = band.clientHeight, ms = [...band.querySelectorAll('.model')];
+            let last = 0;
+            const pos = ms.map(m => { const ideal = (log(Number(m.dataset.params)) - log(l.min)) / (log(l.max) - log(l.min)) * h; const half = m.offsetHeight / 2; const y = Math.max(ideal, last + half + 7); last = y + half; return { m, y, half }; });
+            let next = h;
+            for (let j = pos.length - 1; j >= 0; j--) {
+                const a = pos[j];
+                a.y = Math.min(a.y, next - a.half - 7);
+                next = a.y - a.half;
+            }
+            for (const a of pos) {
+                a.m.style.top = a.y + 'px';
+            }
+        });
+    }
+
+    // Synchronise the overview with the current scroll position.
+
+    function active() {
+        const bands = [...document.querySelectorAll('.band')];
+        if (!bands.length) {
+            return;
+        }
+        const y = innerHeight * .46;
+        let i = bands.findIndex(b => b.getBoundingClientRect().bottom > y);
+        if (i < 0 || window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3) {
+            i = bands.length - 1;
+        }
+        bands.forEach((b, j) => b.classList.toggle('active', j === i));
+        document.querySelectorAll('[data-nav]').forEach((g, j) => { g.firstChild.setAttribute('opacity', j === i ? .3 : .07); g.setAttribute('aria-pressed', String(j === i)); });
+        $('current').textContent = data.levels[i].name;
+    }
+
+    // Scroll and resize handling.
+    let scheduled = false;
+    addEventListener('scroll', () => {
+        if (!scheduled) {
+            scheduled = true;
+            requestAnimationFrame(() => { active(); positionTip(); scheduled = false; });
+        }
+    }, { passive: true });
+    addEventListener('resize', () => { layout(); active(); positionTip(); });
+    // Load the only data source from the same directory as this page.
+    fetch('./data.json', { cache: 'no-cache' })
+        .then(response => {
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        return response.json();
+    })
+        .then(dataset => {
+        render(dataset);
+        $('status').textContent = '';
+        // Re-measure after fonts are ready.
+        if (document.fonts) {
+            document.fonts.ready.then(layout);
+        }
+    })
+        .catch(error => {
+        $('status').textContent = `Could not load data.json: ${error.message}. Check the dataset and serve through Hugo or a local HTTP server.`;
+        console.error('Edge AI data loading failed:', error);
+    });
+  </script>
+ </body>
+</html>

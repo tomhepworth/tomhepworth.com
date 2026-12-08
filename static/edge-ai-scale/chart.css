@@ -1,0 +1,406 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: white;
+  color: #242424;
+  font: 16px/1.5 Georgia,'Times New Roman',serif;
+}
+
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 0 24px 60px;
+}
+
+header {
+  padding: 64px 0 30px;
+}
+
+h1 {
+  font-size: clamp(2.4rem,6vw,4.5rem);
+  line-height: 1.05;
+  font-weight: normal;
+  margin: 0 0 18px;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+small,.muted {
+  color: #666;
+}
+
+button,select,input {
+  font: inherit;
+}
+
+button,select {
+  background: #fff;
+  color: #222;
+  border: 1px solid #bbb;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+button:focus-visible,a:focus-visible,select:focus-visible {
+  outline: 2px solid #356b68;
+  outline-offset: 3px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.toolbar label {
+  font-size: .9rem;
+}
+
+.status {
+  font-size: .85rem;
+  color: #666;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 3;
+  border-bottom: 1px solid #bbb;
+  padding-top: 8px;
+}
+
+.overview {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.overview strong {
+  font-size: .85rem;
+  font-weight: normal;
+  min-width: 130px;
+}
+
+.overview svg {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  height: 54px;
+  overflow: visible;
+}
+
+.head,.band {
+  display: grid;
+  grid-template-columns: 96px 1fr 1fr 1fr;
+  gap: 18px;
+}
+
+.head {
+  font-size: .87rem;
+  color: #555;
+  padding: 8px 0;
+  text-transform: uppercase;
+  letter-spacing: .045em;
+}
+
+.chart {
+  position: relative;
+}
+
+.band {
+  position: relative;
+  border-top: 1px solid #ddd;
+  scroll-margin-top: 125px;
+}
+
+.band.active {
+  background: linear-gradient(90deg,#f1f6f4 0,white 32%);
+}
+
+.axis {
+  position: relative;
+  border-right: 1px solid #333;
+  min-height: 100%;
+}
+
+.tick {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #555;
+  white-space: nowrap;
+}
+
+.tick:after {
+  content: '';
+  width: 7px;
+  height: 1px;
+  background: #333;
+}
+
+.tick.major:after {
+  width: 12px;
+}
+
+.tick.end {
+  transform: translateY(-100%);
+}
+
+.cell {
+  padding: 24px 0;
+  min-width: 0;
+}
+
+.levelname {
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #356b68;
+  margin: 0 0 14px;
+}
+
+.chip {
+  margin: 0 0 16px;
+}
+
+.chip b {
+  font-size: 1.03rem;
+  font-weight: normal;
+  display: block;
+}
+
+.detail {
+  font-size: .8rem;
+  color: #666;
+  display: block;
+}
+
+.models {
+  position: relative;
+  padding: 0;
+}
+
+.model {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  transform: translateY(-50%);
+  font-size: .91rem;
+  line-height: 1.25;
+}
+
+.model button {
+  border: 0;
+  padding: 0;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #356b68;
+  flex: none;
+}
+
+.model .detail {
+  margin-top: 3px;
+}
+
+.apps p {
+  margin: 0 0 12px;
+}
+
+.boundary {
+  position: absolute;
+  left: 96px;
+  right: 0;
+  border-top: 1px dotted #ddd;
+  pointer-events: none;
+}
+
+.modelinfo {
+  margin: 14px 0;
+  padding: 10px 0;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  font-size: .9rem;
+  min-height: 44px;
+}
+
+.footer {
+  margin-top: 30px;
+  font-size: .85rem;
+  color: #666;
+}
+
+@media (max-width:650px) {
+  main {
+    padding: 0 12px 40px;
+  }
+
+  .head,.band {
+    grid-template-columns: 53px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+    gap: 8px;
+  }
+
+  .head {
+    font-size: .65rem;
+    letter-spacing: 0;
+  }
+
+  .overview strong {
+    min-width: 75px;
+    font-size: .7rem;
+  }
+
+  .cell {
+    padding: 18px 0;
+  }
+
+  .chip b,.apps p,.model {
+    font-size: .79rem;
+    overflow-wrap: anywhere;
+  }
+
+  .detail {
+    font-size: .68rem;
+  }
+
+  .levelname {
+    font-size: .65rem;
+  }
+
+  .tick {
+    font-size: 10px;
+    gap: 3px;
+  }
+
+  .boundary {
+    left: 53px;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .model button {
+    gap: 4px;
+  }
+
+  .model .detail {
+    font-size: .67rem;
+  }
+
+  header {
+    padding-top: 35px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.explain {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  color: inherit;
+  cursor: help;
+  font: inherit;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.chip .explain {
+  display: block;
+  font-size: 1.03rem;
+}
+
+.model button.explain {
+  cursor: help;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 20;
+  max-width: min(300px,calc(100vw - 24px));
+  background: #fff;
+  border: 1px solid #aaa;
+  box-shadow: 0 3px 12px #0002;
+  padding: 10px 13px;
+  font-size: .86rem;
+  line-height: 1.45;
+  pointer-events: auto;
+}
+
+.tooltip[hidden] {
+  display: none;
+}
+
+.tooltip a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #356b68;
+  text-decoration: underline;
+}
+
+.tooltip .storage {
+  display: block;
+  margin-top: 6px;
+  color: #555;
+}
+
+.tooltip strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: normal;
+  color: #356b68;
+}
+
+.explain:focus-visible {
+  outline: 2px solid #356b68;
+  outline-offset: 3px;
+}
+
+.tooltip a.source-link {
+  display: block;
+  width: fit-content;
+  margin-top: 8px;
+}
+
+/* Prevent the first axis label being obscured by the sticky header. */
+#chart #level-0 .axis .tick:first-child {
+    top: 0 !important;
+    transform: translateY(15px) !important;
+}
