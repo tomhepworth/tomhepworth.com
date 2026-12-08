@@ -1,6 +1,6 @@
 {
   "title": "The Scale of Edge AI",
-  "intro": "Sometimes the space of edge AI is hard to understand, and relative scales of processor performance and application complexity are confusing. This chart attempts to place chips and models in to broadly defined classes. It is not intended as an objective performance ranking.",
+  "intro": "Sometimes the space of edge AI is hard to understand, and relative scales of processor performance and application complexity are confusing. This chart attempts to place chips and models in to broadly defined classes. It is not intended as an objective performance ranking. Models are positioned by parameter count. Hardware is grouped by indicative model scale, rather than ranked by inference performance. Actual compatibility depends on memory, numerical precision, architecture and software support.",
   "reviewed": "2026-12-08",
   "chips": [
     {
