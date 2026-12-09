@@ -1,13 +1,13 @@
 {
   "title": "The Scale of Edge AI",
-  "intro": "Sometimes the space of edge AI is hard to understand, and relative scales of processor performance and application complexity are confusing. This chart attempts to place chips and models into broadly defined classes. It is not intended as an objective performance ranking. Models are positioned by parameter count. Hardware is grouped by indicative model scale, rather than ranked by inference performance. Actual compatibility depends on memory, numerical precision, architecture and software support. Hardware bands represent typical intended workloads, not maximum supported model size; benchmarks may demonstrate workloads outside a band. Peak compute figures are not directly comparable across precisions or architectures. Open IP and announced hardware are identified in their descriptions. Hardware years indicate introduction or first public announcement where known, not necessarily general availability. Hardware and models in the same band are not a compatibility matrix.",
+  "intro": "Sometimes the space of edge AI is hard to understand, and relative scales of processor performance and application complexity are confusing. This chart attempts to place chips and models into broadly defined classes. It is not intended as an objective performance ranking. Models are positioned by published parameter counts or nominal family sizes. Weight storage is theoretical and excludes runtime overhead. Hardware is grouped by indicative model scale, rather than ranked by inference performance. Actual compatibility depends on memory, numerical precision, architecture and software support. Hardware bands represent typical intended workloads, not maximum supported model size; benchmarks may demonstrate workloads outside a band. Peak compute figures are not directly comparable across precisions or architectures. Open IP and announced hardware are identified in their descriptions. Hardware years indicate introduction or first public announcement where known, not necessarily general availability. Hardware and models in the same band are not a compatibility matrix.",
   "reviewed": "2026-12-09",
   "chips": [
     {
       "name": "Arm Helium (Cortex-M55)",
-      "detail": "Arm · 2020",
-      "description": "128-bit vector extension for DSP and neural inference, used in Ambiq Apollo510 at up to 250 MHz. Suited to low-power audio, sensing and wearable AI. Not a dedicated NPU.",
-      "source": "https://ir.ambiq.com/news/news-details/2024/Ambiq-Apollo510-Delivers-30x-Power-Efficiency-Improvement-to-Unleash-Edge-AI-03-26-2024/default.aspx",
+      "detail": "Arm · 2019",
+      "description": "Arm M-profile Vector Extension (MVE) for DSP and neural inference on Cortex-M processors. Implementations include the Cortex-M55 in Ambiq Apollo510, targeting low-power audio, sensing and wearable AI. Not a dedicated NPU.",
+      "source": "https://www.arm.com/technologies/helium",
       "representative_parameters": 76200
     },
     {
@@ -27,9 +27,9 @@
     {
       "name": "NDP120",
       "detail": "Syntiant · 2021",
-      "representative_parameters": 100000,
-      "description": "Dedicated always-on neural processor supporting CNNs, RNNs and fully connected networks for battery-powered audio and sensor inference.",
-      "source": "https://www.syntiant.com/platform/chips-and-hardware/ndp120/"
+      "description": "Dedicated always-on neural processor for battery-powered audio and sensor inference. Supports CNNs, RNNs and fully connected networks, with capacity for up to 896K 8-bit parameters.",
+      "source": "https://www.syntiant.com/platform/chips-and-hardware/ndp120/",
+      "representative_parameters": 100000
     },
     {
       "name": "NNLite",
@@ -42,7 +42,7 @@
       "name": "TinyEngine NPU",
       "detail": "Texas Instruments · 2026",
       "description": "Low-power neural accelerator used in TI MSPM0G5187 and AM13Ex microcontrollers for sensor classification, predictive maintenance and motor-control inference.",
-      "source": "https://www.ti.com/en-us/about-ti/newsroom/news-releases/2026/2026-03-10-ti-expands-microcontroller-portfolio-and-software-ecosystem-to-enable-edge-ai-in-every-device",
+      "source": "https://www.ti.com/document-viewer/lit/html/SPRT822",
       "representative_parameters": 100000
     },
     {
@@ -63,30 +63,30 @@
     {
       "name": "MAX78002 CNN accelerator",
       "detail": "Analog Devices · 2022",
-      "representative_parameters": 1000000,
       "description": "Dedicated CNN accelerator with 2 MB weight storage supporting 1-, 2-, 4- and 8-bit weights. Targets compact image and audio CNNs.",
-      "source": "https://www.analog.com/en/products/max78002.html"
+      "source": "https://www.analog.com/en/products/max78002.html",
+      "representative_parameters": 1000000
     },
     {
       "name": "Ethos-U55",
       "detail": "Arm · 2020",
-      "description": "Configurable 32–256 MAC/cycle microNPU for quantised embedded vision and audio. Used in Infineon PSOC Edge E84 (128 MAC/cycle), Renesas RA8P1 (256 MAC/cycle) and Alif Ensemble E8 (128 and 256 MAC/cycle instances).",
-      "source": "https://support.arm.com/documentation/109267/0102/Arm-Ethos-U-NPU?lang=en",
+      "description": "Configurable 32–256 MAC/cycle microNPU for quantised embedded vision and audio. Used in Infineon PSOC Edge E84, Renesas RA8P1 and Alif Ensemble E8, with implementation-dependent compute and memory.",
+      "source": "https://www.arm.com/products/silicon-ip-cpu/ethos/ethos-u55",
       "representative_parameters": 2000000
     },
     {
       "name": "Synaptics Torq V2 (Coral v2)",
       "detail": "Synaptics / Google Research · 2026",
-      "representative_parameters": 2000000,
       "description": "200–400 GOPS neural subsystem in Astra SR200, with a Coral RV32IMF scalar core, Zve32x vector extension, one Synaptics accelerator slice and 256 KB local RAM. Targets embedded voice, vision and multimodal sensing; no Google VME engine.",
-      "source": "https://synaptics-torq.github.io/torq-compiler/v/v2.3.1/user-manual/custom_hw.html"
+      "source": "https://www.synaptics.com/assets/product-brief/sr200-series-high-performance-multimodal-edge-ai-processors",
+      "representative_parameters": 2000000
     },
     {
       "name": "ESP32-P4 AI/DSP engine",
       "detail": "Espressif · 2023",
-      "representative_parameters": 2600000,
       "description": "Custom RISC-V AI/DSP instruction extensions for compact vision and audio inference. External PSRAM supports converted YOLO11n models. No dedicated NPU.",
-      "source": "https://docs.espressif.com/projects/esp-dl/en/latest/tutorials/how_to_deploy_yolo11n.html"
+      "source": "https://www.espressif.com/en/products/socs/esp32-p4",
+      "representative_parameters": 2600000
     },
     {
       "name": "Ethos-U85",
@@ -106,115 +106,115 @@
       "name": "Synaptics Torq V1 (Coral v1)",
       "detail": "Synaptics / Google Research · 2026",
       "description": "1 TOPS neural subsystem in Astra SL2619, combining a Coral RV32IM scalar core, two Synaptics accelerator slices and 512 KB local RAM. No Coral vector or VME engine. Supports vision and compact quantised language models.",
-      "source": "https://developer.synaptics.com/blog/coralboard-vs-raspberry-pi-5",
-      "representative_parameters": 3200000,
-      "benchmark": "YOLOv8n: 74 FPS (model inference only); Gemma 3 270M: 15 tokens/s (INT4). Coralboard SL 2GB, Torq/IREE, vendor measurements."
+      "source": "https://www.synaptics.com/products/embedded-processors/sl2610-product-line",
+      "benchmark": "YOLOv8n: 74 FPS (model inference only); Gemma 3 270M: 15 tokens/s (INT4). Coralboard SL 2GB, Torq/IREE, vendor measurements.",
+      "representative_parameters": 3200000
     },
     {
       "name": "NE16 (GAP9)",
       "detail": "GreenWaves Technologies · 2020",
-      "representative_parameters": 3400000,
-      "description": "Low-power neural accelerator in GreenWaves GAP9, paired with parallel RISC-V processing. Vendor examples include quantised MobileNetV1, V2 and V3, including the 3.47M-parameter MobileNetV2 1.0 configuration.",
-      "source": "https://github.com/GreenWaves-Technologies/mobilenet"
+      "description": "Low-power neural accelerator implemented in GreenWaves GAP9 alongside parallel RISC-V processing. GreenWaves documents quantised MobileNetV1, V2 and V3 deployments, including a 3.47M-parameter MobileNetV2 configuration.",
+      "source": "https://github.com/pulp-platform/ne16",
+      "representative_parameters": 3400000
     },
     {
       "name": "Neural-ART NPU",
       "detail": "STMicroelectronics · 2024",
       "description": "600 GOPS neural accelerator in STM32N6x7 with 4.2 MB system SRAM. Supports embedded vision including INT8 MobileNetV2; external memory is available.",
-      "source": "https://wiki.st.com/stm32mcu/wiki/AI%3ASTM32Cube.AI_model_performances",
+      "source": "https://www.st.com/en/microcontrollers-microprocessors/stm32n6x7.html",
       "representative_parameters": 3400000
     },
     {
       "name": "Sony IMX500",
       "detail": "Sony Semiconductor Solutions · 2020",
-      "description": "Intelligent image sensor with integrated neural inference in the camera pipeline. The official AI Camera model zoo includes MobileNetV2 image classification.",
-      "source": "https://www.raspberrypi.com/news/bringing-real-time-edge-ai-applications-to-developers/",
+      "description": "Intelligent image sensor with integrated neural inference in the camera pipeline for local vision processing and image analysis.",
+      "source": "https://www.aitrios.sony-semicon.com/edge-ai-devices/imx500",
       "representative_parameters": 3400000
     },
     {
       "name": "Google Coral NPU (Scalar + Vector + Matrix)",
       "detail": "Google Research · 2026 · Open IP",
       "description": "Open RISC-V accelerator IP combining scalar, vector and matrix execution. The matrix engine performs 256 MAC/cycle; Google targets configurations up to 1 TOPS for vision, audio and transformer inference. Released RTL, not a measured commercial chip.",
-      "source": "https://developers.googleblog.com/en/unifying-edge-ai-how-coral-npus-open-standard-brings-portable-energy-viable-intelligence-from-model-to-silicon/",
+      "source": "https://developers.google.com/coral/guides/product-brief",
       "representative_parameters": 5000000
     },
     {
       "name": "Coral Edge TPU",
       "detail": "Google · 2019",
       "description": "4 TOPS accelerator for compatible fully quantised TensorFlow Lite vision models. Compiler-supported operators execute on the accelerator.",
-      "source": "https://developers.google.com/coral/guides/power",
+      "source": "https://www.coral.withgoogle.com/products/accelerator-module/",
       "representative_parameters": 9400000
     },
     {
       "name": "eIQ Neutron N3-1024S",
       "detail": "NXP · 2023",
-      "representative_parameters": 9400000,
       "description": "Neural accelerator integrated into NXP i.MX 95, targeting machine vision and embedded inference.",
-      "source": "https://community.nxp.com/t5/eIQ-Machine-Learning-Software/eIQ-FAQ/ta-p/1099741"
+      "source": "https://www.nxp.com/products/i.MX95",
+      "representative_parameters": 9400000
     },
     {
       "name": "Kria K26 FPGA acceleration",
       "detail": "AMD / Xilinx · 2021",
-      "representative_parameters": 9400000,
       "description": "Programmable logic in the Zynq UltraScale+ module enables custom neural accelerators for vision pipelines. Performance depends on the configured FPGA design.",
-      "source": "https://www.amd.com/en/products/system-on-modules/kria/k26.html"
+      "source": "https://www.amd.com/en/products/system-on-modules/kria/k26.html",
+      "representative_parameters": 9400000
     },
     {
       "name": "Vivante VIP8000 (i.MX 8M Plus)",
       "detail": "NXP · 2020",
-      "representative_parameters": 9400000,
-      "description": "VeriSilicon neural accelerator in NXP i.MX 8M Plus, rated at up to 2.3 TOPS. Targets embedded machine vision and compact inference pipelines.",
-      "source": "https://www.nxp.com/products/i.MX8MPLUS"
+      "description": "VeriSilicon VIP8000 neural accelerator in NXP i.MX 8M Plus, rated at up to 2.3 TOPS for embedded vision and compact inference pipelines.",
+      "source": "https://www.nxp.com/products/i.MX8MPLUS",
+      "representative_parameters": 9400000
     },
     {
       "name": "Hailo-8L",
       "detail": "Hailo · 2023",
       "description": "13 TOPS neural accelerator for high-throughput computer vision, including object detection and classification. Specialised for perception rather than general-purpose language inference.",
-      "source": "https://github.com/hailo-ai/hailo_model_zoo/blob/master/docs/public_models/HAILO8L/HAILO8L_object_detection.rst",
+      "source": "https://hailo.ai/products/ai-accelerators/hailo-8l-ai-accelerator-for-ai-light-applications/",
       "benchmark": "YOLO11s: 91.9 FPS; YOLO11m: 35.3 FPS (640 × 640, batch 1, vendor accelerator measurements, not end-to-end video).",
       "representative_parameters": 20100000
     },
     {
       "name": "Hailo-15H",
       "detail": "Hailo · 2023",
-      "representative_parameters": 25300000,
       "description": "Integrated image processing and neural acceleration rated at up to 20 TOPS for smart cameras and local video analytics. Supports larger object detectors including YOLO11l.",
-      "source": "https://github.com/hailo-ai/hailo_model_zoo/blob/master/docs/public_models/HAILO15H/HAILO15H_object_detection.rst",
-      "benchmark": "YOLO11l: 41.7 FPS (640 × 640, batch 1, vendor accelerator measurement, not end-to-end video)."
+      "source": "https://hailo.ai/products/ai-vision-processors/hailo-15h-ai-vision-processor/",
+      "benchmark": "YOLO11l: 43.0 FPS (640 × 640, batch 1, vendor accelerator measurement, not end-to-end video).",
+      "representative_parameters": 25300000
     },
     {
       "name": "Hailo-8",
       "detail": "Hailo · 2019",
       "description": "26 TOPS neural accelerator for high-throughput vision. Supports object detection, classification and selected other compiled networks, rather than general-purpose language generation.",
-      "source": "https://github.com/hailo-ai/hailo_model_zoo/blob/master/docs/public_models/HAILO8/HAILO8_object_detection.rst",
+      "source": "https://hailo.ai/products/ai-accelerators/hailo-8-ai-accelerator/",
       "benchmark": "YOLO11s: 111 FPS; YOLO11l: 38 FPS (640 × 640, batch 1, vendor accelerator measurements, not end-to-end video).",
       "representative_parameters": 25300000
     },
     {
       "name": "C7x MMA (TDA4VM)",
       "detail": "Texas Instruments · 2020",
-      "representative_parameters": 25600000,
       "description": "C7x DSP with matrix multiplication accelerator delivering up to 8 INT8 TOPS in TI Jacinto TDA4VM. Designed for demanding perception workloads.",
-      "source": "https://www.ti.com/product/TDA4VM"
+      "source": "https://www.ti.com/product/TDA4VM",
+      "representative_parameters": 25600000
     },
     {
       "name": "KPU (Kendryte K230)",
       "detail": "Canaan · 2022",
-      "representative_parameters": 25600000,
       "description": "Dedicated neural accelerator for embedded vision, with documented INT8 ResNet-50-class inference. The K230 also provides RISC-V vector processing.",
-      "source": "https://www.kendryte.com/product/k230",
-      "benchmark": "ResNet-50: ≥85 FPS (INT8, vendor typical network performance; batch and exact variant not stated)."
+      "source": "https://www.kendryte.com/k230/en/main/00_hardware/K230_datasheet.html",
+      "benchmark": "ResNet-50: ≥85 FPS (INT8, vendor typical network performance; batch and exact variant not stated).",
+      "representative_parameters": 25600000
     },
     {
       "name": "Hexagon NPU (QCS6490)",
       "detail": "Qualcomm · 2021",
-      "representative_parameters": 244000000,
       "description": "Qualcomm QCS6490 neural acceleration for vision and speech, with up to 12 dense TOPS advertised for the platform. Qualcomm AI Hub supports quantised Whisper Small components.",
-      "source": "https://www.qualcomm.com/internet-of-things/products/q6-series/qcs6490"
+      "source": "https://www.qualcomm.com/internet-of-things/products/q6-series/qcs6490",
+      "representative_parameters": 244000000
     },
     {
       "name": "Ampere GPU (Orin Nano 4GB)",
-      "detail": "NVIDIA · 2023",
+      "detail": "NVIDIA · 2022 (announced)",
       "description": "GPU with Tensor Cores and 4 GB shared memory in Jetson Orin Nano. Broad software support for vision, speech and compact quantised language models.",
       "source": "https://developer.nvidia.com/embedded/jetson-modules/",
       "representative_parameters": 1000000000
@@ -223,7 +223,7 @@
       "name": "Hailo-10H",
       "detail": "Hailo · 2024 (available 2025)",
       "description": "40 INT4 or 20 INT8 TOPS accelerator for vision and supported generative models. Dedicated memory enables local language and multimodal inference.",
-      "source": "https://hailo.ai/products/hailo-software/model-explorer/generative-ai/qwen2-5-1-5b/",
+      "source": "https://hailo.ai/products/ai-accelerators/hailo-10h-ai-accelerator/",
       "benchmark": "Qwen2.5-1.5B-Instruct: 7.32 tokens/s; time to first token 0.37 s (A8W4, 2048 context, vendor benchmark).",
       "representative_parameters": 1540000000
     },
@@ -231,9 +231,9 @@
       "name": "RK3588 NPU",
       "detail": "Rockchip · 2022",
       "description": "6 TOPS neural accelerator with vision and compact language-model support. External RAM and the RKLLM runtime enable quantised generative AI workloads.",
-      "source": "https://github.com/airockchip/rknn-llm/blob/main/benchmark.md",
-      "representative_parameters": 1540000000,
-      "benchmark": "Qwen3 0.6B: 32.91 tokens/s; Qwen2.5 1.5B: 16.69 tokens/s (W8A8, 128 input sequence, 64 new tokens, max CPU/NPU clocks, vendor benchmark; exact checkpoint variants not specified)."
+      "source": "https://www.rock-chips.com/a/en/products/RK35_Series/2022/0926/1660.html",
+      "benchmark": "Qwen3 0.6B: 32.91 tokens/s; Qwen2.5 1.5B: 16.69 tokens/s (W8A8, 128 input sequence, 64 new tokens, max CPU/NPU clocks, vendor benchmark; exact checkpoint variants not specified).",
+      "representative_parameters": 1540000000
     },
     {
       "name": "Cortex-A76 (CPU-only reference)",
@@ -243,17 +243,17 @@
       "representative_parameters": 3000000000
     },
     {
-      "name": "Hexagon / Adreno AI (QCS8275)",
+      "name": "Hexagon NPU (QCS8275)",
       "detail": "Qualcomm / Arduino · 2026",
-      "representative_parameters": 4000000000,
-      "description": "Qualcomm Dragonwing IQ8 combines Hexagon tensor acceleration and Adreno GPU compute. The VENTUNO Q implementation uses 16 GB LPDDR5; Arduino documents local language inference using the Adreno GPU via OpenCL.",
-      "source": "https://docs.arduino.cc/tutorials/ventuno-q/llama-cpp/"
+      "description": "Hexagon tensor accelerator in Qualcomm Dragonwing IQ-8275, available in platform configurations rated at 20 or 40 dense TOPS. Arduino VENTUNO Q uses the 40 TOPS configuration with 16 GB LPDDR5 and supports local language inference on the NPU via GenieX, including Qwen3 4B.",
+      "source": "https://www.qualcomm.com/internet-of-things/products/iq8-series/iq-8275",
+      "representative_parameters": 4000000000
     },
     {
       "name": "Ampere GPU (Orin Nano Super 8GB)",
       "detail": "NVIDIA · 2024",
       "description": "Ampere Tensor Cores with 8 GB shared memory and up to 67 sparse INT8 TOPS in Jetson Orin Nano Super. The Super mode raises performance through higher clocks and memory bandwidth. Supports vision, robotics and quantised language models.",
-      "source": "https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/",
+      "source": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/",
       "benchmark": "Llama 3.2 3B: 43.07 tokens/s; Llama 3.1 8B: 19.14 tokens/s (INT4, MLC, vendor benchmark; 8B instruction variant not specified).",
       "representative_parameters": 8000000000
     }
@@ -263,22 +263,22 @@
       "name": "MLPerf Tiny DS-CNN",
       "parameters": 23300,
       "description": "Reference keyword-spotting network for MLPerf Tiny; 23.3K trainable parameters reported in a 2026 system-level study.",
-      "source": "https://iris.polito.it/handle/11583/3016396",
+      "source": "https://github.com/mlcommons/tiny",
       "weight_storage": "~23.3 KB (INT8, trainable weights only)"
     },
     {
       "name": "MLPerf Tiny ResNet-8",
       "parameters": 76200,
       "description": "Compact image classifier for the CIFAR-10 benchmark; approximately 76K trainable parameters reported in a 2026 system-level study.",
-      "source": "https://iris.polito.it/handle/11583/3016396",
-      "weight_storage": "~76 KB (INT8, weights only)"
+      "source": "https://github.com/mlcommons/tiny",
+      "weight_storage": "~76.2 KB (INT8, trainable weights only)"
     },
     {
       "name": "MLPerf Tiny visual wake words",
       "parameters": 209300,
       "description": "Small MobileNet-based person-presence classifier; approximately 209K trainable parameters reported in a 2026 study.",
-      "source": "https://iris.polito.it/handle/11583/3016396",
-      "weight_storage": "~209 KB (INT8, weights only)"
+      "source": "https://github.com/mlcommons/tiny",
+      "weight_storage": "~209.3 KB (INT8, trainable weights only)"
     },
     {
       "name": "MLPerf Tiny autoencoder (approx.)",
@@ -290,7 +290,7 @@
     {
       "name": "YOLO26n",
       "parameters": 2400000,
-      "description": "2026 end-to-end object detector designed for efficient edge deployment; 2.4M parameters for the detection variant.",
+      "description": "2026 end-to-end object detector designed for efficient edge deployment; 2.4M parameters in the fused detection model.",
       "source": "https://docs.ultralytics.com/models/yolo26",
       "weight_storage": "~2.4 MB (INT8, weights only)"
     },
@@ -451,7 +451,7 @@
     {
       "name": "Qwen3.5 0.8B",
       "parameters": 800000000,
-      "description": "Compact 2026 image-and-text model; nominal family size, not a verified count for every checkpoint.",
+      "description": "Compact multimodal model for image and text understanding. Plotted using the nominal 0.8B family size; model-card metadata rounds the checkpoint to 0.9B.",
       "source": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
       "weight_storage": "~400 MB (INT4, weights only)"
     },
@@ -507,7 +507,7 @@
     {
       "name": "Qwen3.5 4B",
       "parameters": 4000000000,
-      "description": "Compact multimodal model for image and text understanding. Nominal family size; runtime memory includes vision processing.",
+      "description": "Compact multimodal model for image and text understanding. Plotted using the nominal 4B family size; model-card metadata rounds the checkpoint to 5B.",
       "source": "https://huggingface.co/Qwen/Qwen3.5-4B",
       "weight_storage": "~2 GB (INT4, weights only)"
     },
@@ -527,10 +527,10 @@
     },
     {
       "name": "Qwen3 8B",
-      "parameters": 8000000000,
-      "description": "Dense text language model; fitting quantised weights does not guarantee enough runtime memory on an 8 GB system. Nominal model size.",
+      "parameters": 8200000000,
+      "description": "Dense text language model with 8.2B parameters, including embeddings, as reported by Qwen.",
       "source": "https://huggingface.co/Qwen/Qwen3-8B",
-      "weight_storage": "~4 GB (INT4, weights only)"
+      "weight_storage": "~4.1 GB (INT4, weights only)"
     }
   ],
   "boundaries": [
@@ -711,4 +711,3 @@
     }
   ]
 }
-
