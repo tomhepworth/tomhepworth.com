@@ -35,7 +35,7 @@
       "name": "NNLite",
       "detail": "Infineon · 2024",
       "description": "Low-power neural accelerator integrated into Infineon PSOC Edge E84 for always-on sensing. Uses integer SIMD dot-product operations.",
-      "source": "https://documentation.infineon.com/psocedge/docs/hvr1750409588574",
+      "source": "https://www.infineon.com/products/microcontroller/32-bit-psoc-arm-cortex/32-bit-psoc-edge-arm/psoc-edge-e84",
       "representative_parameters": 100000
     },
     {
@@ -78,7 +78,7 @@
       "name": "Synaptics Torq V2 (Coral v2)",
       "detail": "Synaptics / Google Research · 2026",
       "description": "200–400 GOPS neural subsystem in Astra SR200, with a Coral RV32IMF scalar core, Zve32x vector extension, one Synaptics accelerator slice and 256 KB local RAM. Targets embedded voice, vision and multimodal sensing; no Google VME engine.",
-      "source": "https://www.synaptics.com/assets/product-brief/sr200-series-high-performance-multimodal-edge-ai-processors",
+      "source": "https://www.synaptics.com/assets/product-brief/sr200-series-high-performance-multimodal-mcus",
       "representative_parameters": 2000000
     },
     {
@@ -134,15 +134,15 @@
     {
       "name": "Google Coral NPU (Scalar + Vector + Matrix)",
       "detail": "Google Research · 2026 · Open IP",
-      "description": "Open RISC-V accelerator IP combining scalar, vector and matrix execution. The matrix engine performs 256 MAC/cycle; Google targets configurations up to 1 TOPS for vision, audio and transformer inference. Released RTL, not a measured commercial chip.",
-      "source": "https://developers.google.com/coral/guides/product-brief",
+      "description": "Open RISC-V accelerator IP combining scalar, vector and matrix execution. The matrix engine performs 256 MAC/cycle, targeting low-power vision, audio and transformer inference. Released RTL, not a commercial chip.",
+      "source": "https://developers.google.com/coral/guides/hardware/datasheet",
       "representative_parameters": 5000000
     },
     {
       "name": "Coral Edge TPU",
       "detail": "Google · 2019",
       "description": "4 TOPS accelerator for compatible fully quantised TensorFlow Lite vision models. Compiler-supported operators execute on the accelerator.",
-      "source": "https://www.coral.withgoogle.com/products/accelerator-module/",
+      "source": "https://gweb-coral-full.uc.r.appspot.com/products/accelerator-module/",
       "representative_parameters": 9400000
     },
     {
@@ -208,7 +208,7 @@
     {
       "name": "Hexagon NPU (QCS6490)",
       "detail": "Qualcomm · 2021",
-      "description": "Qualcomm QCS6490 neural acceleration for vision and speech, with up to 12 dense TOPS advertised for the platform. Qualcomm AI Hub supports quantised Whisper Small components.",
+      "description": "Qualcomm QCS6490 neural accelerator rated at up to 12 dense TOPS for vision and speech. Qualcomm AI Hub supports quantised Whisper Small components on this platform.",
       "source": "https://www.qualcomm.com/internet-of-things/products/q6-series/qcs6490",
       "representative_parameters": 244000000
     },
@@ -222,7 +222,7 @@
     {
       "name": "Hailo-10H",
       "detail": "Hailo · 2024 (available 2025)",
-      "description": "40 INT4 or 20 INT8 TOPS accelerator for vision and supported generative models. Dedicated memory enables local language and multimodal inference.",
+      "description": "40 INT4 or 20 INT8 TOPS accelerator for vision and supported generative models. Direct LPDDR4/4X memory interface supports local language and multimodal inference.",
       "source": "https://hailo.ai/products/ai-accelerators/hailo-10h-ai-accelerator/",
       "benchmark": "Qwen2.5-1.5B-Instruct: 7.32 tokens/s; time to first token 0.37 s (A8W4, 2048 context, vendor benchmark).",
       "representative_parameters": 1540000000
@@ -245,7 +245,7 @@
     {
       "name": "Hexagon NPU (QCS8275)",
       "detail": "Qualcomm / Arduino · 2026",
-      "description": "Hexagon tensor accelerator in Qualcomm Dragonwing IQ-8275, available in platform configurations rated at 20 or 40 dense TOPS. Arduino VENTUNO Q uses the 40 TOPS configuration with 16 GB LPDDR5 and supports local language inference on the NPU via GenieX, including Qwen3 4B.",
+      "description": "Hexagon tensor accelerator in Qualcomm Dragonwing IQ-8275, available in configurations rated at 20 or 40 dense INT8 TOPS. Arduino VENTUNO Q uses the 40 TOPS configuration with 16 GB LPDDR5 and supports local language inference on the NPU via GenieX.",
       "source": "https://www.qualcomm.com/internet-of-things/products/iq8-series/iq-8275",
       "representative_parameters": 4000000000
     },
@@ -262,21 +262,21 @@
     {
       "name": "MLPerf Tiny DS-CNN",
       "parameters": 23300,
-      "description": "Reference keyword-spotting network for MLPerf Tiny; 23.3K trainable parameters reported in a 2026 system-level study.",
+      "description": "Reference keyword-spotting network for MLPerf Tiny; approximate trainable parameter count of 23.3K.",
       "source": "https://github.com/mlcommons/tiny",
       "weight_storage": "~23.3 KB (INT8, trainable weights only)"
     },
     {
       "name": "MLPerf Tiny ResNet-8",
       "parameters": 76200,
-      "description": "Compact image classifier for the CIFAR-10 benchmark; approximately 76K trainable parameters reported in a 2026 system-level study.",
+      "description": "Compact image classifier for the CIFAR-10 benchmark; approximately 76K trainable parameters in the reference implementation.",
       "source": "https://github.com/mlcommons/tiny",
       "weight_storage": "~76.2 KB (INT8, trainable weights only)"
     },
     {
       "name": "MLPerf Tiny visual wake words",
       "parameters": 209300,
-      "description": "Small MobileNet-based person-presence classifier; approximately 209K trainable parameters reported in a 2026 study.",
+      "description": "Small MobileNet-based person-presence classifier; approximately 209K trainable parameters in the reference implementation.",
       "source": "https://github.com/mlcommons/tiny",
       "weight_storage": "~209.3 KB (INT8, trainable weights only)"
     },
@@ -457,10 +457,10 @@
     },
     {
       "name": "Llama 3.2 1B",
-      "parameters": 1000000000,
-      "description": "Small text language model from Meta. Nominal model size.",
+      "parameters": 1230000000,
+      "description": "Compact text language model from Meta with 1.23B parameters.",
       "source": "https://huggingface.co/meta-llama/Llama-3.2-1B",
-      "weight_storage": "~500 MB (INT4, weights only)"
+      "weight_storage": "~615 MB (INT4, weights only)"
     },
     {
       "name": "Qwen2.5 1.5B Instruct",
@@ -485,10 +485,10 @@
     },
     {
       "name": "Llama 3.2 3B",
-      "parameters": 3000000000,
-      "description": "Three-billion-parameter text language model from Meta. Nominal model size.",
+      "parameters": 3210000000,
+      "description": "Compact text language model from Meta with 3.21B parameters.",
       "source": "https://huggingface.co/meta-llama/Llama-3.2-3B",
-      "weight_storage": "~1.5 GB (INT4, weights only)"
+      "weight_storage": "~1.605 GB (INT4, weights only)"
     },
     {
       "name": "Phi-4-mini-instruct",
@@ -515,7 +515,7 @@
       "name": "Gemma 4 E2B",
       "parameters": 5100000000,
       "description": "Multimodal model: 5.1B total parameters including embeddings, 2.3B effective parameters. Chart uses total parameters; actual runtime memory depends on embedding handling and quantisation.",
-      "source": "https://huggingface.co/google/gemma-4-E2B",
+      "source": "https://huggingface.co/google/gemma-4-E2B-it",
       "weight_storage": "~2.55 GB (INT4, weights only)"
     },
     {
@@ -711,3 +711,4 @@
     }
   ]
 }
+
